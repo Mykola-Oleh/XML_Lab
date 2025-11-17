@@ -33,7 +33,7 @@ namespace XML_Lab.Strategy
             }
             catch (Exception ex)
             {
-                return $"Помилка LINQ to XML: {ex.Message}";
+                return $"❌ LINQ to XML: {ex.Message}";
             }
         }
     }

@@ -17,7 +17,7 @@ namespace XML_Lab.Service
 <xsl:template match=""/"">
   <html>
     <head>
-      <title>Каталог Кафедральної Бібліотеки</title>
+      <title>Каталог Бібліотеки</title>
       <style>body { font-family: sans-serif; } table { border-collapse: collapse; width: 80%; margin: 20px auto; } th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }</style>
     </head>
     <body>
@@ -56,7 +56,7 @@ namespace XML_Lab.Service
                 }
                 catch (Exception ex)
                 {
-                    return $"❌ Помилка при створенні XSL-файлу: {ex.Message}";
+                    return $"Помилка: при створенні XSL-файлу: {ex.Message}";
                 }
             }
             return xslPath;
@@ -64,7 +64,7 @@ namespace XML_Lab.Service
         public static string TransformXmlToHtml(string xmlFilePath)
         {
             string xslFilePath = EnsureXslFileExists();
-            if (xslFilePath.StartsWith("❌"))
+            if (xslFilePath.StartsWith("Помилка:"))
             {
                 return xslFilePath;
             }
@@ -78,11 +78,11 @@ namespace XML_Lab.Service
 
                 xslt.Transform(xmlFilePath, htmlOutputPath);
 
-                return $"✅ Трансформація успішна. HTML-звіт збережено на Робочому столі: {htmlOutputPath}";
+                return $"Трансформація успішна. HTML-звіт збережено на Робочому столі: {htmlOutputPath}";
             }
             catch (Exception ex)
             {
-                return $"❌ Помилка трансформації: {ex.Message}";
+                return $"Помилка трансформації: {ex.Message}";
             }
         }
     }

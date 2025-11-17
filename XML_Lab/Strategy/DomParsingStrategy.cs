@@ -22,7 +22,7 @@ namespace XML_Lab.Strategy
 
                 if (nodes != null && nodes.Count > 0)
                 {
-                    results.AppendLine($"📚 Знайдені книги (DOM API) за критерієм {searchKey}='{searchValue}':");
+                    results.AppendLine($"Знайдені книги (DOM API) за критерієм {searchKey}='{searchValue}':");
 
                     foreach (XmlNode node in nodes)
                     {
@@ -35,22 +35,17 @@ namespace XML_Lab.Strategy
                 }
                 else
                 {
-                    results.AppendLine($"❌ Не знайдено жодної книги за критерієм {searchKey}='{searchValue}' (DOM API).");
+                    results.AppendLine($"Помилка: Не знайдено жодної книги за критерієм {searchKey}='{searchValue}' (DOM API).");
                 }
             }
             catch (FileNotFoundException)
             {
-                results.AppendLine("❌ Помилка: XML-файл не знайдено.");
+                results.AppendLine("Помилка: XML-файл не знайдено.");
             }
             catch (XmlException ex)
             {
-                results.AppendLine($"❌ Помилка XML: Документ має некоректний формат. {ex.Message}");
+                results.AppendLine($"Помилка: XML: Документ має некоректний формат. {ex.Message}");
             }
-            catch (Exception ex)
-            {
-                results.AppendLine($"❌ Загальна помилка DOM API: {ex.Message}");
-            }
-
             return results.ToString();
         }
     }

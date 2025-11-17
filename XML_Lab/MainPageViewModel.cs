@@ -151,7 +151,7 @@ namespace XML_Lab
         {
             if (string.IsNullOrEmpty(XmlFilePath))
             {
-                OutputResult = "❌ Спершу оберіть XML-файл для трансформації.";
+                OutputResult = "Помилка: Спершу оберіть XML-файл для трансформації.";
                 return;
             }
             try
@@ -160,7 +160,7 @@ namespace XML_Lab
             }
             catch (Exception ex)
             {
-                OutputResult = $"❌ Критична помилка трансформації: {ex.Message}";
+                OutputResult = $"Помилка: Критична помилка трансформації: {ex.Message}";
             }
         }
     
@@ -175,9 +175,7 @@ namespace XML_Lab
             AvailableValues.Clear();
         }
 
-        // ----------------------------------------------------
-        // ЛОГІКА ДИНАМІЧНОГО ПОШУКУ
-        // ----------------------------------------------------
+        //Пошук
 
         private void LoadDataForDynamicSearch(string xmlPath)
         {
