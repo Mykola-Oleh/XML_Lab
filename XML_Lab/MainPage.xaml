@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:XML_Lab"
+             x:Class="XML_Lab.MainPage">
+    <ContentPage.BindingContext>
+        <local:MainPageViewModel x:Name="ViewModel"/>
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+
+            <Label Text="1. Вхідний XML-файл:" FontAttributes="Bold"/>
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Вибрати файл..." 
+                        Command="{Binding SelectFileCommand}"
+                        WidthRequest="150"/>
+                <Label Text="{Binding XmlFilePath}" 
+                       VerticalOptions="Center" 
+                       HorizontalOptions="StartAndExpand" 
+                       FontSize="Small"/>
+            </HorizontalStackLayout>
+
+            <BoxView HeightRequest="1" Color="LightGray"/>
+
+            <Label Text="2. Параметри Динамічного Пошуку:" FontAttributes="Bold"/>
+
+            <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="10" RowSpacing="5">
+                <Label Grid.Row="0" Grid.Column="0" Text="Ключ (Атрибут):" VerticalOptions="Center"/>
+                <Picker Grid.Row="1" Grid.Column="0"
+                        Title="Оберіть атрибут..."
+                        ItemsSource="{Binding AvailableAttributes}"
+                        SelectedItem="{Binding SelectedSearchKey}"/>
+
+                <Label Grid.Row="0" Grid.Column="1" Text="Значення:" VerticalOptions="Center"/>
+                <Picker Grid.Row="1" Grid.Column="1"
+                        Title="Оберіть значення..."
+                        ItemsSource="{Binding AvailableValues}"
+                        SelectedItem="{Binding SelectedSearchValue}"
+                        IsEnabled="{Binding IsSearchValuePickerEnabled}"/>
+            </Grid>
+
+            <BoxView HeightRequest="1" Color="LightGray"/>
+
+            <Label Text="3. Метод Аналізу (Стратегія):" FontAttributes="Bold"/>
+            <Picker Title="Оберіть метод аналізу..."
+                    ItemsSource="{Binding ParsingStrategies}"
+                    SelectedItem="{Binding SelectedStrategyName}"/>
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Button Text="🔍 Аналізувати" 
+                        Command="{Binding AnalyzeCommand}"
+                        StyleId="AnalyzeButton"/>
+
+                <Button Text="📜 Трансформувати в HTML" 
+                        Command="{Binding TransformCommand}"
+                        StyleId="TransformButton"
+                        BackgroundColor="LightGreen"/>
+
+                <Button Text="🧹 Clear" 
+                        Command="{Binding ClearCommand}"
+                        StyleId="ClearButton"
+                        BackgroundColor="Azure"/>
+            </HorizontalStackLayout>
+
+            <BoxView HeightRequest="1" Color="LightGray"/>
+
+            <Label Text="4. Результат Обробки:" FontAttributes="Bold"/>
+            <Editor Text="{Binding OutputResult}" 
+                    HeightRequest="250" 
+                    IsReadOnly="True" 
+                    Placeholder="Результати аналізу та трансформації будуть тут..."/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
