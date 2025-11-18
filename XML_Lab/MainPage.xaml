@@ -9,7 +9,7 @@
 
     <ScrollView>
         <VerticalStackLayout Spacing="15" Padding="20">
-
+            
             <Label Text="1. Вхідний XML-файл:" FontAttributes="Bold"/>
             <HorizontalStackLayout Spacing="10">
                 <Button Text="Вибрати файл..." 
@@ -61,6 +61,10 @@
                         Command="{Binding ClearCommand}"
                         StyleId="ClearButton"
                         BackgroundColor="Azure"/>
+                <Button Text="🚪 Вийти" 
+                        Clicked="ExitButtonClicked"
+                        StyleId="ClearButton"
+                        BackgroundColor="LightCoral"/>
             </HorizontalStackLayout>
 
             <BoxView HeightRequest="1" Color="LightGray"/>
