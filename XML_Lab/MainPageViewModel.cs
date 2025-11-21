@@ -46,7 +46,7 @@ namespace XML_Lab
             _context = new XmlProcessorContext(new LinqToXmlStrategy());
 
             // Колекції для UI
-            ParsingStrategies = new ObservableCollection<string> { "LINQ to XML", "DOM API" };
+            ParsingStrategies = new ObservableCollection<string> { "LINQ to XML", "DOM API","SAX API"};
             AvailableAttributes = new ObservableCollection<string>();
             AvailableValues = new ObservableCollection<string>();
 
@@ -235,6 +235,7 @@ namespace XML_Lab
         {
             IXmlParsingStrategy newStrategy = strategyName switch
             {
+                "SAX API" => new SaxParsingStrategy(),
                 "DOM API" => new DomParsingStrategy(),
                 "LINQ to XML" => new LinqToXmlStrategy(),
                 _ => new LinqToXmlStrategy()

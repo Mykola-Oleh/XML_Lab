@@ -7,8 +7,6 @@ using System.Xml.Linq;
 
 namespace XML_Lab.Strategy
 {
-
-
     public class LinqToXmlStrategy : IXmlParsingStrategy
     {
         public string Analyze(string xmlFilePath, string searchKey, string searchValue)
@@ -26,14 +24,14 @@ namespace XML_Lab.Strategy
 
                 if (!results.Any())
                 {
-                    return "❌ Не знайдено жодної книги за вказаними критеріями.";
+                    return "Помилка: Не знайдено жодної книги за вказаними критеріями.";
                 }
 
                 return "Знайдені книги (LINQ to XML):\n" + string.Join("\n", results);
             }
             catch (Exception ex)
             {
-                return $"❌ LINQ to XML: {ex.Message}";
+                return $"Помилка: LINQ to XML: {ex.Message}";
             }
         }
     }
